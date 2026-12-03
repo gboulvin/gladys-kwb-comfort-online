@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f5d3a"/>
+      <stop offset="1" stop-color="#123d26"/>
+    </linearGradient>
+    <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f28c1b"/>
+      <stop offset="1" stop-color="#ffd54a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <!-- boiler body -->
+  <rect x="270" y="70" width="260" height="250" rx="26" fill="#e9eee9"/>
+  <rect x="294" y="94" width="212" height="62" rx="10" fill="#123d26"/>
+  <text x="400" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="700" fill="#7be0a0" text-anchor="middle">65.3 °C</text>
+  <rect x="330" y="186" width="140" height="110" rx="14" fill="#2b2b2b"/>
+  <!-- flame -->
+  <path d="M400 202 C 372 236 372 264 400 288 C 428 264 428 236 400 202 Z" fill="url(#fire)"/>
+  <path d="M400 238 C 388 256 390 270 400 280 C 410 270 412 256 400 238 Z" fill="#fff3b0"/>
+  <!-- chimney -->
+  <rect x="470" y="30" width="30" height="46" fill="#9aa59d"/>
+  <!-- title -->
+  <text x="400" y="400" font-family="DejaVu Sans, Arial, sans-serif" font-size="66" font-weight="700" fill="#ffffff" text-anchor="middle">KWB Comfort Online</text>
+  <text x="400" y="452" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#bfe5cd" text-anchor="middle">Biomass boiler · Gladys Assistant</text>
+  <rect x="300" y="480" width="200" height="8" rx="4" fill="#f28c1b"/>
+</svg>
