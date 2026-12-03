@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-03
+
 ### Added
 
 - First version of the KWB Comfort Online integration: a read-only KWB boiler device (plant state, boiler, flue gas, flame, room and hot water temperatures, power) read over local Modbus TCP, with a "Test the connection" button.
@@ -24,4 +26,5 @@ the notes of the version's GitHub Release.
 
 - The demo devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-kwb-comfort-online/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-kwb-comfort-online/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-kwb-comfort-online/releases/tag/v1.1.0

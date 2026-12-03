@@ -1,6 +1,6 @@
 {
   "name": "gladys-kwb-comfort-online",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "KWB Comfort Online integration for Gladys Assistant (KWB biomass boilers).",
   "type": "module",
