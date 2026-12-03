@@ -3,79 +3,99 @@
   "type": "device",
   "name": "KWB Comfort Online",
   "description": {
-    "en": "Chaudières biomasse KWB",
-    "fr": "Intégration KWB Comfort Online pour Gladys Assistant.",
-    "de": "KWB Comfort Online-Integration für Gladys Assistant.",
-    "es": "Integración de KWB Comfort Online para Gladys Assistant."
+    "en": "Read your KWB biomass boiler: temperatures, power and status.",
+    "fr": "Suivez votre chaudière biomasse KWB : températures, puissance et état.",
+    "de": "Lesen Sie Ihren KWB-Biomassekessel aus: Temperaturen, Leistung, Status.",
+    "es": "Consulte su caldera de biomasa KWB: temperaturas, potencia y estado."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-kwb-comfort-online:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-kwb-comfort-online/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Gladys reads the boiler on your home network, over Modbus TCP (Comfort 3 / Easyfire controller). Enable Modbus TCP on the controller and enter its IP address.",
+        "fr": "Gladys lit la chaudière sur votre réseau local, en Modbus TCP (régulation Comfort 3 / Easyfire). Activez le Modbus TCP sur la régulation et saisissez son adresse IP.",
+        "de": "Gladys liest den Kessel in Ihrem Heimnetz über Modbus TCP (Regelung Comfort 3 / Easyfire). Aktivieren Sie Modbus TCP an der Regelung und geben Sie deren IP-Adresse ein.",
+        "es": "Gladys lee la caldera en su red local, por Modbus TCP (regulador Comfort 3 / Easyfire). Active Modbus TCP en el regulador e indique su dirección IP."
+      }
     },
     {
-      "key": "latitude",
+      "key": "host",
+      "type": "string",
+      "label": {
+        "en": "Boiler IP address",
+        "fr": "Adresse IP de la chaudière",
+        "de": "IP-Adresse des Kessels",
+        "es": "Dirección IP de la caldera"
+      },
+      "description": {
+        "en": "IP address (or host name) of the boiler controller on your network.",
+        "fr": "Adresse IP (ou nom d'hôte) de la régulation de la chaudière sur votre réseau.",
+        "de": "IP-Adresse (oder Hostname) der Kesselregelung in Ihrem Netzwerk.",
+        "es": "Dirección IP (o nombre de host) del regulador de la caldera en su red."
+      },
+      "placeholder": {
+        "en": "e.g. 192.168.1.50",
+        "fr": "ex. 192.168.1.50",
+        "de": "z. B. 192.168.1.50",
+        "es": "p. ej. 192.168.1.50"
+      },
+      "required": true
+    },
+    {
+      "key": "port",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Modbus TCP port",
+        "fr": "Port Modbus TCP",
+        "de": "Modbus-TCP-Port",
+        "es": "Puerto Modbus TCP"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 502,
+      "min": 1,
+      "max": 65535
+    },
+    {
+      "key": "unit_id",
+      "type": "number",
+      "label": {
+        "en": "Modbus unit id",
+        "fr": "Identifiant Modbus (unit id)",
+        "de": "Modbus-Geräte-ID",
+        "es": "Identificador Modbus (unit id)"
+      },
+      "required": false,
+      "default": 1,
+      "min": 0,
+      "max": 247
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the boiler is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture de la chaudière, en secondes (une minute minimum).",
+        "de": "Wie oft der Kessel gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la caldera, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +105,185 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "boiler_state_changed",
+      "label": {
+        "en": "Boiler switched on or off",
+        "fr": "Chaudière allumée ou éteinte",
+        "de": "Kessel ein- oder ausgeschaltet",
+        "es": "Caldera encendida o apagada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The boiler plant went from stopped to running, or the other way round.",
+        "fr": "L'installation est passée de l'arrêt à la marche, ou inversement.",
+        "de": "Die Anlage wechselte von Aus auf Betrieb oder umgekehrt.",
+        "es": "La instalación pasó de parada a en marcha, o al revés."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Kessel",
+            "es": "Caldera"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "Running",
+                "fr": "En marche",
+                "de": "In Betrieb",
+                "es": "En marcha"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêtée",
+                "de": "Aus",
+                "es": "Parada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New state (on / off)",
+            "fr": "Nouvel état (on / off)",
+            "de": "Neuer Zustand (on / off)",
+            "es": "Nuevo estado (on / off)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "boiler_unreachable",
+      "label": {
+        "en": "Boiler unreachable",
+        "fr": "Chaudière injoignable",
+        "de": "Kessel nicht erreichbar",
+        "es": "Caldera inaccesible"
+      },
+      "description": {
+        "en": "The boiler was reachable and no longer answers on the network.",
+        "fr": "La chaudière répondait et ne répond plus sur le réseau.",
+        "de": "Der Kessel war erreichbar und antwortet im Netzwerk nicht mehr.",
+        "es": "La caldera respondía y ya no responde en la red."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Boiler",
+            "fr": "Chaudière",
+            "de": "Kessel",
+            "es": "Caldera"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "host",
+          "type": "string",
+          "label": {
+            "en": "Boiler address",
+            "fr": "Adresse de la chaudière",
+            "de": "Adresse des Kessels",
+            "es": "Dirección de la caldera"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_boiler",
+      "label": {
+        "en": "Read the boiler now",
+        "fr": "Lire la chaudière maintenant",
+        "de": "Kessel jetzt auslesen",
+        "es": "Leer la caldera ahora"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Read the boiler right away and return its state and temperature.",
+        "fr": "Lit la chaudière immédiatement et renvoie son état et sa température.",
+        "de": "Liest den Kessel sofort aus und liefert Zustand und Temperatur.",
+        "es": "Lee la caldera de inmediato y devuelve su estado y temperatura."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
+          "key": "running",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Plant running",
+            "fr": "Installation en marche",
+            "de": "Anlage in Betrieb",
+            "es": "Instalación en marcha"
+          }
+        },
+        {
+          "key": "boiler_temperature",
+          "type": "number",
+          "label": {
+            "en": "Boiler temperature (°C)",
+            "fr": "Température chaudière (°C)",
+            "de": "Kesseltemperatur (°C)",
+            "es": "Temperatura de la caldera (°C)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "boiler_status",
+      "label": {
+        "en": "KWB boiler",
+        "fr": "Chaudière KWB",
+        "de": "KWB-Kessel",
+        "es": "Caldera KWB"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Boiler and hot water temperatures, power, plant state and a refresh button.",
+        "fr": "Températures chaudière et eau chaude, puissance, état de l'installation, bouton de rafraîchissement.",
+        "de": "Kessel- und Warmwassertemperatur, Leistung, Anlagenzustand und Aktualisieren-Taste.",
+        "es": "Temperaturas de caldera y agua caliente, potencia, estado y botón de actualizar."
+      },
+      "icon": "flame",
+      "action_timeout_seconds": 30
     }
   ]
 }

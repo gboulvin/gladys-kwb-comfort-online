@@ -2,7 +2,7 @@
   "name": "gladys-kwb-comfort-online",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "KWB Comfort Online integration for Gladys Assistant (KWB biomass boilers).",
   "type": "module",
   "main": "index.js",
   "scripts": {

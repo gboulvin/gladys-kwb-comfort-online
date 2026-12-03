@@ -12,6 +12,16 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the KWB Comfort Online integration, created from the Gladys JavaScript template.
+- First version of the KWB Comfort Online integration: a read-only KWB boiler device (plant state, boiler, flue gas, flame, room and hot water temperatures, power) read over local Modbus TCP, with a "Test the connection" button.
+- Scene triggers `boiler_state_changed` and `boiler_unreachable`, scene action `refresh_boiler`, and the `boiler_status` dashboard widget.
+- English, French, German and Spanish manifest texts and documentation, and a cover image.
+
+### Changed
+
+- The Gladys integration SDK is at its latest version (0.16.1, already the one of the template).
+
+### Removed
+
+- The demo devices, the Open-Meteo example and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-kwb-comfort-online/commits/main

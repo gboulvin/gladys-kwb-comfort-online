@@ -1,8 +1,6 @@
 # KWB Comfort Online
 
-Chaudières biomasse KWB
-
-_Intégration KWB Comfort Online pour Gladys Assistant._
+Read your KWB biomass boiler (Comfort 3 / Easyfire controller) in Gladys: temperatures, power, plant state, scenes and a dashboard widget. Local Modbus TCP, no cloud account.
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
